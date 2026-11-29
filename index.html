@@ -185,38 +185,54 @@
 html { color-scheme: light; }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0e1714; --surface: #18251f; --raised: #21332b;
-  --ink: #edf4ee; --muted: #b1c3b8; --line: #384d41;
-  --mint: #9be2bd; --gold: #f2cf82;
+  --page: #121212; --surface: #202020; --raised: #2b2b2b;
+  --ink: #f4f4f4; --muted: #c0c0c0; --line: #414141;
+  --selected: #484848; --highlight: #e4e4e4;
 }
-[data-theme=dark] body { background-color: var(--page); background-image: none; color: var(--ink); }
-[data-theme=dark] :is(header, .bottom-nav, .glass-card, .bg-white, [class~="bg-white/95"]) { background-color: var(--surface); border-color: var(--line); }
-[data-theme=dark] :is(.bg-slate-50,.bg-slate-100,[class~="bg-slate-50/50"]) { background-color: var(--raised); }
-[data-theme=dark] :is(.bg-emeraldbrand-50,[class~="bg-emeraldbrand-50/50"],[class~="bg-emeraldbrand-50/70"],[class~="bg-emeraldbrand-50/80"]) { background-color: #1c372c; }
-[data-theme=dark] :is(.bg-goldbrand-50,.bg-goldbrand-100,[class~="bg-goldbrand-50/30"],[class~="bg-goldbrand-50/40"],[class~="bg-goldbrand-50/80"]) { background-color: #342e20; }
-[data-theme=dark] .bg-rose-50 { background: #44252f; }
-[data-theme=dark] .text-rose-700 { color: #ffa9b8; }
-[data-theme=dark] :is(.text-emeraldbrand-950,.text-slate-800) { color: var(--ink); }
-[data-theme=dark] :is(.text-emeraldbrand-700,.text-emeraldbrand-800,.text-emeraldbrand-900) { color: var(--mint); }
-[data-theme=dark] :is(.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700) { color: var(--muted); }
-[data-theme=dark] :is(.text-goldbrand-500,.text-goldbrand-600,.text-goldbrand-700,.text-amber-900) { color: var(--gold); }
-[data-theme=dark] .text-sky-600 { color: #8ad4ff; }
-[data-theme=dark] .bg-goldbrand-500.text-emeraldbrand-950 { color: #19251b; }
-[data-theme=dark] :is(.bg-goldbrand-600.text-white,.bg-sky-600.text-white) { color: white; }
-[data-theme=dark] .bg-goldbrand-600.text-white { background-color: #805c20; }
-[data-theme=dark] .bg-sky-600.text-white { background-color: #15638e; }
-[data-theme=dark] :is([class*="border-slate-"],[class*="border-emeraldbrand-1"],[class*="border-emeraldbrand-2"],[class*="divide-slate-"] > * + *) { border-color: var(--line); }
-[data-theme=dark] [class*="border-goldbrand-2"] { border-color: #66553a; }
-[data-theme=dark] :is(.bottom-tab-inactive,.tab-btn-inactive) { color: var(--muted); }
-[data-theme=dark] .bottom-tab-active { color: var(--mint); }
-[data-theme=dark] .bottom-tab-active .b-pill { background: #28664d; color: #fff; }
-[data-theme=dark] :is(.tab-btn-inactive:hover,#themeToggle) { background: var(--raised); color: var(--ink); border-color: var(--line); }
+[data-theme=dark] body { background: var(--page); color: var(--ink); }
+[data-theme=dark] :is(header, .bottom-nav, .glass-card, .bg-white, [class~="bg-white/95"]) {
+  background-color: var(--surface); border-color: var(--line);
+}
+[data-theme=dark] :is(.bg-slate-50,.bg-slate-100,[class~="bg-slate-50/50"],
+  .bg-emeraldbrand-50,[class~="bg-emeraldbrand-50/50"],[class~="bg-emeraldbrand-50/70"],[class~="bg-emeraldbrand-50/80"],
+  .bg-goldbrand-50,.bg-goldbrand-100,[class~="bg-goldbrand-50/30"],[class~="bg-goldbrand-50/40"],[class~="bg-goldbrand-50/80"]) {
+  background-color: var(--raised);
+}
+[data-theme=dark] :is(.bg-emeraldbrand-600,.bg-emeraldbrand-700,.bg-emeraldbrand-800,.bg-goldbrand-600,.tab-btn-active) {
+  background-color: var(--selected); color: #fff;
+}
+[data-theme=dark] :is(.bg-emeraldbrand-900,.bg-emeraldbrand-950) { background-color: #191919; }
+[data-theme=dark] [class~="bg-emeraldbrand-950/75"] { background-color: rgb(0 0 0 / 75%); }
+[data-theme=dark] .bg-goldbrand-500 { background-color: var(--highlight); color: #191919; }
+[data-theme=dark] [class~="bg-goldbrand-500/20"] { background-color: rgb(255 255 255 / 12%); }
+[data-theme=dark] .bg-sky-600 { background-color: #505050; color: white; }
+[data-theme=dark] .bg-rose-50 { background-color: var(--raised); }
+[data-theme=dark] :is([class*="text-emeraldbrand-"],[class*="text-goldbrand-"],.text-amber-200,.text-amber-900,.text-slate-800,.text-sky-600) { color: var(--ink); }
+[data-theme=dark] :is(.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700,.bottom-tab-inactive,.tab-btn-inactive) { color: var(--muted); }
+[data-theme=dark] .text-rose-700 { color: #ffb7b7; }
+[data-theme=dark] .bg-goldbrand-500.text-emeraldbrand-950 { color: #191919; }
+[data-theme=dark] :is([class*="border-slate-"],[class*="border-emeraldbrand-"],[class*="border-goldbrand-"],.border-sky-700,.border-rose-200,[class*="divide-slate-"] > * + *) { border-color: var(--line); }
+[data-theme=dark] :is(.border-emeraldbrand-600,.border-emeraldbrand-700,.border-r-goldbrand-500) { border-color: #868686; }
+[data-theme=dark] :is(.ring-goldbrand-500,:focus-visible) { --tw-ring-color: #ccc; }
+[data-theme=dark] input[type=checkbox] { accent-color: #ccc; }
+[data-theme=dark] .bottom-tab-active { color: white; }
+[data-theme=dark] .bottom-tab-active .b-pill { background: var(--highlight); color: #171717; }
+[data-theme=dark] :is(#themeToggle,.tab-btn-inactive:hover) { background: var(--raised); color: var(--ink); border-color: var(--line); }
 [data-theme=dark] :is(input:not([type=checkbox]),select) { background-color: var(--surface); color: var(--ink); }
-[data-theme=dark] input::placeholder { color: #9db0a5; }
-[data-theme=dark] .mobile-table tr:hover { background-color: var(--raised); }
+[data-theme=dark] input::placeholder { color: #aaa; }
+[data-theme=dark] :is(.glass-card,.tab-btn-active,.bottom-nav) { box-shadow: 0 4px 16px rgb(0 0 0 / 20%); }
+[data-theme=dark] .hero-gradient { background: linear-gradient(125deg, rgb(10 10 10 / 95%), rgb(22 22 22 / 84%) 55%, rgb(15 15 15 / 76%)); }
+[data-theme=dark] .photo-caption { background: linear-gradient(0deg, rgb(8 8 8 / 94%), rgb(14 14 14 / 74%) 62%, rgb(20 20 20 / 38%)); }
+[data-theme=dark] :is(.from-emeraldbrand-800,.from-emeraldbrand-900) { background-image: linear-gradient(135deg, #353535, #202020); }
+[data-theme=dark] .brand svg path { stroke: #e4e4e4; }
+@media (hover: hover) {
+  [data-theme=dark] :is([class*="hover:bg-emeraldbrand-"],[class*="hover:bg-goldbrand-"],[class*="hover:bg-slate-"],.mobile-table tr):hover { background-color: #3b3b3b; color: white; }
+  [data-theme=dark] .bg-goldbrand-500:hover { background-color: #fff; color: #191919; }
+}
+[data-theme=dark] [class*="active:bg-emeraldbrand-"]:active { background-color: var(--selected); }
 @media (max-width: 767px) {
-  [data-theme=dark] .mobile-table td:first-child { background: #213c2f; color: var(--ink); }
-  [data-theme=dark] .mobile-table td[data-label]::before { color: var(--mint); }
+  [data-theme=dark] .mobile-table td:first-child { background: var(--raised); color: var(--ink); }
+  [data-theme=dark] .mobile-table td[data-label]::before { color: var(--muted); }
   [data-theme=dark] .mobile-table tr + tr { border-top-color: var(--page); }
 }
 @media (max-width: 1023px) {
@@ -1589,18 +1605,21 @@ canvas { max-width: 100%; }
       function applyChartTheme() {
         if (!trajectoryChartInstance || !macroChartInstance) return;
         const dark = document.documentElement.dataset.theme === 'dark';
-        const text = dark ? '#c4d7c9' : '#475b51';
-        const line = dark ? '#82d4a8' : '#0b4f3a';
+        const text = dark ? '#d0d0d0' : '#475b51';
+        const line = dark ? '#e1e1e1' : '#0b4f3a';
         for (const chart of [trajectoryChartInstance, macroChartInstance]) {
           chart.options.plugins.legend.labels.color = text;
         }
         const { x, y } = trajectoryChartInstance.options.scales;
         x.ticks.color = y.ticks.color = text;
-        y.grid.color = dark ? '#344b3e' : '#e8efea';
+        y.grid.color = dark ? '#404040' : '#e8efea';
         const first = trajectoryChartInstance.data.datasets[0];
         first.borderColor = first.pointBackgroundColor = line;
-        macroChartInstance.data.datasets[0].borderColor = dark ? '#18251f' : '#fff';
-        macroChartInstance.data.datasets[0].backgroundColor = [line, '#c59338', '#4e8f78'];
+        first.backgroundColor = dark ? 'rgba(225,225,225,0.10)' : 'rgba(11,79,58,0.12)';
+        const comparison = trajectoryChartInstance.data.datasets[1];
+        comparison.borderColor = comparison.pointBackgroundColor = dark ? '#939393' : '#c59338';
+        macroChartInstance.data.datasets[0].borderColor = dark ? '#202020' : '#fff';
+        macroChartInstance.data.datasets[0].backgroundColor = dark ? [line, '#9b9b9b', '#636363'] : [line, '#c59338', '#4e8f78'];
         trajectoryChartInstance.update('none');
         macroChartInstance.update('none');
       }
@@ -1609,7 +1628,7 @@ canvas { max-width: 100%; }
         const dark = document.documentElement.dataset.theme === 'dark';
         document.getElementById('themeLabel').textContent = dark ? 'فاتح' : 'داكن';
         document.getElementById('themeToggle').setAttribute('aria-label', dark ? 'تفعيل المظهر الفاتح' : 'تفعيل المظهر الداكن');
-        document.querySelector('meta[name="theme-color"]').content = dark ? '#18251f' : '#0b4f3a';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#202020' : '#0b4f3a';
         applyChartTheme();
       }
 
