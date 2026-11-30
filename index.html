@@ -30,6 +30,17 @@
     finally {button.disabled=false;busy=false;}
   }
   form.addEventListener('submit',event=>{event.preventDefault();openProgram({code:field.value});});
+  async function finishPendingExit(){
+    let pending;
+    try {pending=sessionStorage.getItem('mizan-exit-pending');} catch {}
+    if(!pending)return;
+    try{
+      const response=await fetch('https://mizan-access-nfyyuec.preciousglade8.chatgpt.site/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:pending}),credentials:'omit',keepalive:true});
+      if(response.ok && sessionStorage.getItem('mizan-exit-pending')===pending)sessionStorage.removeItem('mizan-exit-pending');
+    }catch{}
+  }
+  finishPendingExit();
+  window.addEventListener('online',finishPendingExit);
   let saved;try {saved=sessionStorage.getItem('mizan-visit');} catch {}
   if(saved)openProgram({token:saved});
 })();
